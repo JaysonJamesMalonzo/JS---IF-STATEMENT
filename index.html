@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Confirmation Example</title>
+    <style>
+        body {
+            font-family: sans-serif;
+            text-align: center;
+            margin-top: 50px;
+        }
+        #btn {
+            padding: 10px 20px;
+            font-size: 16px;
+            cursor: pointer;
+            background-color: #7c201d;
+            color: white;
+            border: none;
+            border-radius: 5px;
+        }
+        #result {
+            margin-top: 20px;
+            font-size: 18px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>User Confirmation Status</h1>
+    <button id="btn">Click to Check Readiness</button>
+    <p id="result">Waiting for user action...</p>
+
+    <script>
+        "use strict";
+
+        
+        const okButton = document.getElementById('btn');
+        const resultParagraph = document.getElementById('result');
+
+        okButton.addEventListener('click', function() {
+            
+            let isUserReady = confirm("Are you ready to proceed?");
+            
+            
+            console.log("User conformation status logged:", isUserReady);
+            
+           
+            resultParagraph.textContent = `User conformation status: ${isUserReady}`;
+
+            
+            if (isUserReady) {
+                alert("User is ready! (You clicked OK)");
+            } else {
+                alert("User is not ready. (You clicked Cancel or closed the box)");
+            }
+        });
+    </script>
+
+</body>
+</html>
